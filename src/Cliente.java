@@ -9,8 +9,8 @@ public class Cliente {
     public String extratoCliente()
     {
         return String.format(
-                "%s \nnome: %s\ncpf: %s\nsaldo: %.2f\ntipoConta: %s\nvalorRecebido: R$%.2f\n%s",
-                line, nomeCliente, cpfCliente, saldoCliente, tipoConta, saldoCliente, line
+                "%s \nnome: %s\ncpf: %s\nsaldo: %.2f\ntipoConta: %s\n%s",
+                line, nomeCliente, cpfCliente, saldoCliente, tipoConta, line
         );
 
         /**
@@ -29,6 +29,12 @@ public class Cliente {
     {
         this.saldoCliente = saldoCliente + valorDeposito;
         return valorDeposito;
+    }
+
+    public double enviar(double valorEnvio)
+    {
+        this.saldoCliente = saldoCliente - valorEnvio;
+        return valorEnvio;
     }
 
     /**

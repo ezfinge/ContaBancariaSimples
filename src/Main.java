@@ -11,7 +11,7 @@ public class Main
                 + " por favor escolha uma opção para prosseguir\n"
                 + " e depois confirme no ENTER.\n"
                 + "*****************************************************\n"
-                + "1. Dados e Saldo.\n"
+                + "1. Extrato.\n"
                 + "2. Receber Valor.\n"
                 + "3. Transferir valor.\n"
                 + "4. Sair.\n"
@@ -26,14 +26,12 @@ public class Main
         Cliente c = new Cliente();
         Scanner input = new Scanner(System.in);
         int opcao = 0;
-        double valorDeposito;
+        double valorDeposito, valorEnvio;
 
         // loop até o usuário escolher sair (opção 4)
         while(opcao != 4)
         {
-            for (int i = 0; i < 30; i++) {
-                System.out.println();
-            }3
+
             System.out.println(m.MenuInicio());
             opcao = input.nextInt();
 
@@ -49,7 +47,17 @@ public class Main
                     c.depositar(valorDeposito);
                     System.out.printf("valor depositado com sucesso!\nseu novo saldo é: R$%.2f%n", c.saldoCliente);
                     break;
-                case 3: break;
+                case 3:
+                    System.out.print("qual valor deseja enviar?\n");
+                    valorEnvio = input.nextDouble();
+                    if(valorEnvio<=c.saldoCliente){
+                        c.enviar(valorEnvio);
+                        System.out.printf("valor depositado com sucesso!\nseu novo saldo é: R$%.2f%n", c.saldoCliente);
+                    }else {
+                        System.out.println("não há saldo suficiente.\n");
+                    }
+
+                    break;
                 case 4:
                     System.out.println("obrigado pela preferencia. ate mais :)");
                     break;
